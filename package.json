@@ -1,0 +1,25 @@
+{
+  "name": "ai-flow-local",
+  "version": "1.0.0",
+  "description": "本地多任务 AI 工作台与命令行",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.0.0" },
+  "bin": { "ai-flow": "./bin/ai-flow.mjs" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && node bin/ai-flow.mjs serve",
+    "cli": "node bin/ai-flow.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  }
+}

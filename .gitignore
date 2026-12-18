@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.log
+coverage/
+
+# Local files from the README and CLI examples may contain conversation history.
+/packet*.json
+/reply*.json
+/prompt*.txt

@@ -1,0 +1,65 @@
+.dialog {
+  color: var(--ink); width: min(460px, 92vw); padding: 0; background: white; border: none;
+  border-radius: 18px; box-shadow: 0 24px 90px #11112f29; overflow: visible; max-height: none;
+}
+.dialog::backdrop { background: #1d193c50; backdrop-filter: blur(3px); }
+.dialog.wide { width: min(660px, 92vw); }
+.dialog.large { width: min(930px, 92vw); }
+.dialog-inner, .dialog form { display: flex; flex-direction: column; max-height: 86dvh; min-height: 0; }
+.dialog-inner > header, .dialog footer {
+  display: flex; align-items: center; padding: 16px 24px; gap: 12px;
+}
+.dialog-inner > header { justify-content: space-between; border-bottom: 1px solid var(--edge); }
+.dialog h2 { font-size: 18px; }
+.dialog footer { justify-content: flex-end; border-top: 1px solid var(--edge); }
+.dialog-body { overflow-y: auto; padding: 22px 24px; overflow-wrap: anywhere; }
+.dialog-body > :not(:first-child) { margin-top: 17px; }
+.dialog p { line-height: 1.7; color: var(--text); }
+.dialog label, legend { display: block; line-height: 1.5; font-weight: 600; }
+.dialog input:not([type=checkbox]), .dialog textarea {
+  border: 1px solid #dce0eb; padding: 10px 12px; display: block; margin-top: 8px;
+  line-height: 1.65; font-weight: 400; width: 100%; border-radius: 9px; resize: vertical;
+}
+.dialog textarea:focus, .dialog input:not([type=checkbox]):focus { border-color: #aa96ff; box-shadow: 0 0 0 3px #6e47f510; }
+.dialog textarea.big-edit { height: 56vh; margin: 0; font-size: 15px; }
+fieldset, legend { border: 0; margin: 0; padding: 0; min-width: 0; }
+.icons { display: flex; gap: clamp(2px, 1vw, 9px); margin-top: 8px; }
+.icons button { padding: 4px; border: 1px solid transparent; border-radius: 12px; }
+.icons button.picked { border-color: var(--accent); }
+.btn.danger { background: #d64154; border-color: transparent; color: white; }
+.btn.danger:hover:not(:disabled) { background: #b92841; color: white; }
+.dialog .hint { color: var(--gray); font-size: 13px; }
+.privacy { padding-top: 14px; border-top: 1px solid var(--edge); display: flex; align-items: center; gap: 7px; }
+.privacy svg { color: #25aa8d; }
+.turn { border: 1px solid var(--edge); border-radius: 10px; padding: 14px 16px; }
+summary { font-weight: 600; cursor: pointer; }
+summary small { margin-left: 12px; font-weight: 400; color: var(--gray); }
+.question, .snippet { padding: 12px 14px; border-radius: 8px; color: var(--text); background: var(--soft); line-height: 1.65; }
+.question { margin-top: 12px; white-space: pre-wrap; }
+.turn .markdown { font-size: 14px; margin-top: 12px; }
+.turn-actions { display: flex; gap: 15px; justify-content: flex-end; margin-top: 14px; font-size: 13px; }
+.past { background: #f9f9fc; margin-top: 10px; padding: 10px; border-radius: 8px; }
+.past summary { font-size: 13px; color: var(--gray); }
+.setting-row {
+  width: 100%; border-radius: 10px; border: 1px solid var(--edge); padding: 11px 14px;
+  text-align: left; color: var(--text); font-size: 13px;
+}
+.setting-row span { font-size: 14px; font-weight: 600; }
+.setting-row small { font-weight: 400; }
+.settings > .setting-row:not(:first-child) { margin-top: 10px; }
+.setting-row.picked { color: var(--purple); background: #f8f7ff; border-color: #b7a4fb; }
+.switch { display: flex; background: var(--soft); border-radius: 10px; padding: 4px; }
+.switch button { flex: 1; border-radius: 7px; font-size: 13px; color: var(--gray); height: 33px; }
+.switch button.picked { background: white; box-shadow: 0 1px 5px #20234314; color: var(--purple); font-weight: 600; }
+.snippet { margin-top: 7px; padding: 8px 8px 8px 13px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.snippet code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.toast {
+  position: fixed; z-index: 50; top: 20px; left: 50%; transform: translateX(-50%);
+  padding: 8px 8px 8px 16px; border-radius: 11px; background: #282a40; color: white;
+  display: flex; align-items: center; gap: 9px; max-width: min(500px, 92vw); width: max-content;
+  box-shadow: 0 8px 30px #1013331c; font-size: 14px; overflow-wrap: anywhere;
+}
+.toast > svg { color: #77edc0; }
+.toast.error > svg { color: #ff969a; }
+.toast .icon-btn { color: #d3d4df; }
+.connection { display: block; color: #ae511d; background: #fff2dc; padding: 10px; white-space: normal; }

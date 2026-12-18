@@ -1,0 +1,108 @@
+@media (min-width: 801px) {
+  .compact { --side: 78px; }
+  .compact .brand { justify-content: center; padding: 0; }
+  .compact .brand strong, .compact .brand button, .compact .create-task span, .compact .side-heading,
+  .compact .tab-name, .compact .check, .compact .sidebar-foot span, .compact .sidebar-foot svg:last-child,
+  .compact .flow-lines { display: none; }
+  .compact .tab { padding: 0; }
+  .compact .tab-link, .compact .sidebar-foot button { justify-content: center; }
+  .compact .create-task { margin-inline: 17px; }
+}
+@media (max-height: 865px) {
+  :root { --top: 66px; --bar: 74px; --head: 54px; --space: 18px; --gap: 16px; --in: 23px; }
+  .prompt { height: clamp(220px,30.4vh,250px); }
+  .prompt footer { height: 57px; }
+  .result-body { padding-block: 15px 6px; }
+  .result-meta { min-height: 43px; }
+  .markdown { line-height: 1.7; }
+  .markdown h3 { margin: 12px 0 6px; }
+  .markdown li { margin: 3px 0; }
+  .output { min-height: 300px; }
+  .create-task { margin-block: 13px 25px; }
+  .tab { height: 49px; }
+  .tab-list { gap: 4px; }
+}
+@media (max-height: 768px) and (min-width: 801px) {
+  :root { --top: 62px; --bar: 70px; --space: 14px; --head: 50px; --gap: 14px; }
+  .result-meta { min-height: 38px; }
+  .prompt-input { line-height: 1.74; }
+  .prompt footer { height: 54px; }
+  .result-body { padding-block: 13px 5px; }
+}
+@media (max-height: 700px) {
+  .flow-lines { display: none; }
+  .sidebar-foot { padding-block: 9px; }
+  .create-task { margin-bottom: 14px; }
+}
+@media (max-width: 1150px) {
+  :root { --side: 223px; --pad: 21px; --in: 21px; }
+  .brand { padding: 0 16px 0 19px; }
+  .chips { margin-inline: 0; gap: 5px; }
+  .chip { padding-left: 6px; gap: 4px; }
+  .tab-list { padding: 0 10px; }
+  .isolation { font-size: 12px; }
+  .topbar { gap: 7px; }
+  .batch-inner { gap: 9px; }
+}
+@media (max-width: 990px) {
+  :root { --side: 212px; --in: 18px; --pad: 17px; }
+  .isolation, .chip .task-icon { display: none; }
+  .chip { padding-left: 9px; }
+  .topbar .line { margin: 0 4px; }
+  .chips > span { font-size: 12px; }
+  .run { padding: 0 13px; }
+  .preview { padding-inline: 12px; }
+  .prompt-input { font-size: 14px; line-height: 1.75; }
+}
+@media (max-width: 800px) {
+  :root { --side: min(280px, 82vw); --top: 64px; --bar: 74px; --head: 54px; --space: 16px; --gap: 16px; }
+  .mobile { display: inline-flex !important; }
+  .desktop { display: none !important; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; display: none; z-index: 12; }
+  .sidebar.mobile-open { display: flex; }
+  .scrim { position: fixed; inset: 0; background: #17132f42; z-index: 11; }
+  .topbar .mobile { margin-left: -6px; }
+  .card { border-radius: 13px; }
+  .prompt { height: max(258px, 32dvh); }
+  .provider-menu { right: -65px; }
+  .prompt footer { height: 58px; }
+}
+@media (max-width: 660px) {
+  :root { --pad: 13px; --in: 16px; --space: 13px; --gap: 13px; --bar: 70px; }
+  h1 { font-size: 18px; }
+  .chips, .history span, .topbar .line, kbd { display: none; }
+  .topbar { gap: 5px; }
+  .history { width: 30px; }
+  .provider { height: 33px; padding: 0 8px; font-size: 13px; gap: 5px; }
+  .provider span { max-width: 23vw; }
+  .provider svg:first-child { display: none; }
+  .card-head { gap: 1px; }
+  .card-head h2 { font-size: 15px; }
+  .card-head .line { margin-inline: 4px; }
+  .prompt { height: clamp(270px,37dvh,370px); }
+  .prompt-input { line-height: 1.7; }
+  .result-body { padding-top: 15px; }
+  .markdown, .markdown h3 { font-size: 14px; }
+  .result-meta, .subtle, .save { font-size: 12px; }
+  .single { height: 34px; font-size: 13px; }
+  .badge { padding: 3px 6px; font-size: 11px; }
+  .selection { flex: 1; font-size: 13px; gap: 5px; }
+  .run-group button, .preview { font-size: 14px; height: 40px; gap: 6px; }
+  .mode { width: 32px; }
+  .dialog-inner > header, .dialog footer, .dialog-body { padding: 14px 16px; }
+  .dialog .btn { padding: 0 10px; font-size: 13px; }
+  .icons button { padding: 2px; }
+  .dialog-inner, .dialog form { max-height: 91dvh; }
+}
+@media (max-width: 390px) {
+  .selection svg, .preview svg { display: none; }
+  .provider { font-size: 12px; }
+  .topbar .edit { width: 24px; }
+  .card-head .line { margin-inline: 1px; }
+  .save { margin-right: 4px; }
+  .icons .task-icon { width: 29px; height: 29px; }
+  .result-meta { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
