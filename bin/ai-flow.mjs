@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs'
+import { execFile } from 'node:child_process'
 import { parseArgs, stripVTControlCharacters } from 'node:util'
 import { getConfig, importResults, openStore, packTasks, runTasks } from '../src/workspace.mjs'
 
@@ -7,7 +8,7 @@ const help = `AI Flow · 多任务工作台
 
 在项目目录运行 node bin/ai-flow.mjs <命令> [参数]，或使用已安装的 ai-flow。
 
-  serve [--port 4317]                   启动本地网页，0 表示自动选端口
+  serve [--port 4317] [--open]          启动本地网页，0 表示自动选端口，--open 打开浏览器
   providers                             查看可用服务和默认模型
   list [--selected]                     列出全部或仅已勾选的标签
   select ID...                          用指定标签替换当前勾选
@@ -43,7 +44,7 @@ PowerShell 示例（将 ID1 和 ID2 替换成 list 显示的标签 ID）
 
 const fields = ['title', 'prompt', 'color', 'file']
 const optionsFor = {
-  serve: ['port'], providers: [], list: ['selected'], select: ['clear'],
+  serve: ['port', 'open'], providers: [], list: ['selected'], select: ['clear'],
   create: fields, update: fields, show: [], clear: [], delete: [],
   run: ['provider', 'mode', 'selected'], pack: ['out', 'selected'], import: ['batch', 'file']
 }
@@ -51,7 +52,7 @@ const optionsFor = {
 function argumentsFor(command, args) {
   if (!Object.hasOwn(optionsFor, command)) throw new Error('未知命令，请运行 ai-flow help 查看用法')
   const options = Object.fromEntries(optionsFor[command].map(name => [
-    name, { type: ['selected', 'clear'].includes(name) ? 'boolean' : 'string' }
+    name, { type: ['selected', 'clear', 'open'].includes(name) ? 'boolean' : 'string' }
   ]))
   if (command !== 'serve') options.json = { type: 'boolean' }
   const { values, positionals: ids, tokens } = parseArgs({ args, options, allowPositionals: true, tokens: true })
@@ -141,7 +142,17 @@ async function main([command = 'help', ...args]) {
       throw new Error('端口号应为 0 到 65535 之间的整数')
     }
     const { startServer } = await import('../src/server.mjs')
-    return startServer({ port })
+    const server = await startServer({ port })
+    if (options.open) {
+      const url = 'http://127.0.0.1:' + server.address().port
+      const [command, ...args] = process.platform === 'win32'
+        ? ['cmd.exe', '/d', '/c', 'start', '', url]
+        : [process.platform === 'darwin' ? 'open' : 'xdg-open', url]
+      execFile(command, args, { windowsHide: true }, error => {
+        if (error) console.warn('请在浏览器中手动打开 ' + url)
+      })
+    }
+    return server
   }
   if (command === 'providers') {
     return print(getConfig(), config => {

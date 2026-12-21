@@ -14,6 +14,12 @@ AI Flow 是一个本地 AI 多任务工作台。把常用提示词存成标签�
 
 ## 快速开始
 
+**Windows 一键启动**　安装 Node.js 24 或更高版本和 npm 后，双击仓库根目录的 [`start.bat`](start.bat)。脚本会在缺少依赖时自动安装，构建前端，等服务就绪后打开默认浏览器。使用期间请保留终端窗口，按 Ctrl+C 停止服务。
+
+脚本会读取 `.env` 中的 `AI_FLOW_PORT`。如果默认端口已被占用，可以在 PowerShell 中运行 `.\start.bat --port 0`，让系统选择可用端口。
+
+### 命令行启动
+
 需要 Git、Node.js 24 或更高版本和 npm。以下命令使用 GitHub SSH 地址，未配置 SSH 时也可以用 `https://github.com/ImAlien/AI-flow.git` 克隆。
 
 ```sh
